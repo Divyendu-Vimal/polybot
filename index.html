@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolyBot Dashboard</title>
+    <!-- Load React and Babel from CDN for easy running -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; background: #0a0b0f; color: #e8e8f0; font-family: 'JetBrains Mono', monospace; }
+        #root { min-height: 100vh; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        // Inject the dashboard code here or fetch it
+        async function loadApp() {
+            try {
+                const response = await fetch('polybot-dashboard.jsx');
+                let code = await response.text();
+                
+                // 1. Remove the React import lines that cause errors in local script execution
+                code = code.replace(/import\s+{[\s\w,]*}\s+from\s+['"]react['"];?/g, '');
+                
+                // 2. Destructure from global React since we're using CDN
+                const header = "const { useState, useEffect, useCallback, useRef } = React;\n";
+                code = header + code;
+
+                // 3. Handle the export default
+                code = code.replace('export default function', 'function');
+                
+                // 4. Transform and execute
+                const transformed = Babel.transform(code, { 
+                    presets: ['react'],
+                    filename: 'polybot-dashboard.jsx'
+                }).code;
+
+                // 5. Append rendering logic
+                const renderCode = `
+                    const rootNode = document.getElementById('root');
+                    const root = ReactDOM.createRoot(rootNode);
+                    root.render(<PolymarketBotDashboard />);
+                `;
+                const transformedRender = Babel.transform(renderCode, { presets: ['react'] }).code;
+
+                const script = document.createElement('script');
+                script.textContent = transformed + "\n" + transformedRender;
+                document.body.appendChild(script);
+
+            } catch (err) {
+                console.error("Failed to load dashboard:", err);
+                document.getElementById('root').innerHTML = `<div style="padding: 40px; color: #FF5252;">Failed to load dashboard: ${err.message}. Ensure you are serving this file via a web server (like the Python bot).</div>`;
+            }
+        }
+        
+        loadApp();
+    </script>
+
+
+</body>
+</html>
