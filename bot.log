@@ -1,0 +1,94 @@
+2026-03-12 23:29:28,456 [INFO] Bot loop started
+2026-03-12 23:29:28,488 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.180.85.172:5000
+2026-03-12 23:29:28,488 [INFO] [33mPress CTRL+C to quit[0m
+2026-03-12 23:29:30,023 [INFO] NEW SIGNAL: SHORT | Conf: 23.0% | Price: 70225.88
+2026-03-12 23:29:31,278 [INFO] [DRY RUN] Would execute SHORT trade
+2026-03-12 23:32:00,419 [INFO] Bot loop started
+2026-03-12 23:32:00,463 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.180.85.172:5000
+2026-03-12 23:32:00,464 [INFO] [33mPress CTRL+C to quit[0m
+2026-03-12 23:33:51,993 [INFO] Bot loop started
+2026-03-12 23:33:52,025 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.180.85.172:5000
+2026-03-12 23:33:52,025 [INFO] [33mPress CTRL+C to quit[0m
+2026-03-12 23:35:02,815 [INFO] Bot loop started
+2026-03-12 23:35:02,850 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.180.85.172:5000
+2026-03-12 23:35:02,850 [INFO] [33mPress CTRL+C to quit[0m
+2026-03-12 23:44:38,553 [INFO] Bot loop started
+2026-03-12 23:44:38,587 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.180.85.172:5000
+2026-03-12 23:44:38,588 [INFO] [33mPress CTRL+C to quit[0m
+2026-03-12 23:51:35,749 [INFO] Bot loop started
+2026-03-12 23:51:35,790 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.180.85.172:5000
+2026-03-12 23:51:35,791 [INFO] [33mPress CTRL+C to quit[0m
+2026-03-12 23:54:32,511 [INFO] 127.0.0.1 - - [12/Mar/2026 23:54:32] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:54:32,517 [INFO] 127.0.0.1 - - [12/Mar/2026 23:54:32] "GET /api/trades?limit=100 HTTP/1.1" 200 -
+2026-03-12 23:54:38,960 [INFO] Bot loop started
+2026-03-12 23:54:39,012 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.180.85.172:5000
+2026-03-12 23:54:39,013 [INFO] [33mPress CTRL+C to quit[0m
+2026-03-12 23:54:43,144 [INFO] 127.0.0.1 - - [12/Mar/2026 23:54:43] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:54:43,450 [INFO] 127.0.0.1 - - [12/Mar/2026 23:54:43] "GET /api/trades?limit=100 HTTP/1.1" 200 -
+2026-03-12 23:54:51,414 [INFO] 127.0.0.1 - - [12/Mar/2026 23:54:51] "[36mGET / HTTP/1.1[0m" 304 -
+2026-03-12 23:54:51,967 [INFO] 127.0.0.1 - - [12/Mar/2026 23:54:51] "[36mGET /polybot-dashboard.jsx HTTP/1.1[0m" 304 -
+2026-03-12 23:54:54,495 [INFO] 127.0.0.1 - - [12/Mar/2026 23:54:54] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:54:54,497 [INFO] 127.0.0.1 - - [12/Mar/2026 23:54:54] "GET /api/trades?limit=100 HTTP/1.1" 200 -
+2026-03-12 23:54:54,499 [INFO] 127.0.0.1 - - [12/Mar/2026 23:54:54] "GET /api/config HTTP/1.1" 200 -
+2026-03-12 23:55:00,515 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:00] "[36mGET / HTTP/1.1[0m" 304 -
+2026-03-12 23:55:01,039 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:01] "[36mGET /polybot-dashboard.jsx HTTP/1.1[0m" 304 -
+2026-03-12 23:55:02,557 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:02] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:55:02,868 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:02] "GET /api/trades?limit=100 HTTP/1.1" 200 -
+2026-03-12 23:55:02,869 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:02] "GET /api/config HTTP/1.1" 200 -
+2026-03-12 23:55:13,441 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:13] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:55:13,442 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:13] "GET /api/trades?limit=100 HTTP/1.1" 200 -
+2026-03-12 23:55:23,145 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:23] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:55:23,456 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:23] "GET /api/trades?limit=100 HTTP/1.1" 200 -
+2026-03-12 23:55:33,452 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:33] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:55:33,453 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:33] "GET /api/trades?limit=100 HTTP/1.1" 200 -
+2026-03-12 23:55:43,132 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:43] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:55:43,439 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:43] "GET /api/trades?limit=100 HTTP/1.1" 200 -
+2026-03-12 23:55:44,887 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:44] "[33mGET /api HTTP/1.1[0m" 404 -
+2026-03-12 23:55:51,176 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:51] "[36mGET / HTTP/1.1[0m" 304 -
+2026-03-12 23:55:52,061 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:52] "[36mGET /polybot-dashboard.jsx HTTP/1.1[0m" 304 -
+2026-03-12 23:55:53,632 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:53] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:55:53,940 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:53] "GET /api/trades?limit=100 HTTP/1.1" 200 -
+2026-03-12 23:55:53,942 [INFO] 127.0.0.1 - - [12/Mar/2026 23:55:53] "GET /api/config HTTP/1.1" 200 -
+2026-03-12 23:56:03,951 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:03] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:56:03,953 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:03] "[36mGET / HTTP/1.1[0m" 304 -
+2026-03-12 23:56:04,213 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:04] "[36mGET /polybot-dashboard.jsx HTTP/1.1[0m" 304 -
+2026-03-12 23:56:05,677 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:05] "GET /api/trades?limit=100 HTTP/1.1" 200 -
+2026-03-12 23:56:05,678 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:05] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:56:05,988 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:05] "GET /api/config HTTP/1.1" 200 -
+2026-03-12 23:56:11,091 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:11] "GET /api/market/current HTTP/1.1" 200 -
+2026-03-12 23:56:15,079 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:15] "GET /api/signal/now HTTP/1.1" 200 -
+2026-03-12 23:56:15,987 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:15] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:56:15,988 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:15] "GET /api/trades?limit=100 HTTP/1.1" 200 -
+2026-03-12 23:56:25,681 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:25] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:56:25,992 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:25] "GET /api/trades?limit=100 HTTP/1.1" 200 -
+2026-03-12 23:56:35,999 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:35] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:56:36,000 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:36] "GET /api/trades?limit=100 HTTP/1.1" 200 -
+2026-03-12 23:56:45,416 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:45] "[36mGET / HTTP/1.1[0m" 304 -
+2026-03-12 23:56:45,903 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:45] "[36mGET /polybot-dashboard.jsx HTTP/1.1[0m" 304 -
+2026-03-12 23:56:47,301 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:47] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:56:47,607 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:47] "GET /api/trades?limit=100 HTTP/1.1" 200 -
+2026-03-12 23:56:47,609 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:47] "GET /api/config HTTP/1.1" 200 -
+2026-03-12 23:56:53,548 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:53] "GET /api/signal/now HTTP/1.1" 200 -
+2026-03-12 23:56:57,309 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:57] "GET /api/status HTTP/1.1" 200 -
+2026-03-12 23:56:57,619 [INFO] 127.0.0.1 - - [12/Mar/2026 23:56:57] "GET /api/trades?limit=100 HTTP/1.1" 200 -

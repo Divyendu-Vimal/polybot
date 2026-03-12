@@ -79,7 +79,7 @@ DEFAULT_CONFIG = {
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
-    handlers=[logging.StreamHandler(sys.stdout)]
+    handlers=[logging.FileHandler("bot.log"), logging.StreamHandler(sys.stdout)]
 )
 log = logging.getLogger("polybot")
 
@@ -924,35 +924,62 @@ def bot_loop():
 
 
 # ─── FLASK API ──────────────────────────────────────────────────
+def to_native(o):
+    """Recursively convert NumPy and other non-standard types to native Python types."""
+    # 1. Handle NaN/Inf first
+    if isinstance(o, float):
+        if math.isnan(o) or math.isinf(o):
+            return 0.0
+        return o
+        
+    # 2. Native types (fast path)
+    if o is None or isinstance(o, (int, bool, str)):
+        return o
+        
+    # 3. Check for numpy types
+    module = getattr(type(o), "__module__", "")
+    if "numpy" in module:
+        if hasattr(o, "tolist") and callable(o.tolist):
+            # tolist() on arrays returns nested lists, so recurse
+            return to_native(o.tolist())
+        if hasattr(o, "item") and callable(o.item):
+            # item() on scalars returns native Python type
+            return to_native(o.item())
+            
+    # 4. Containers
+    if isinstance(o, dict):
+        return {str(k): to_native(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple, set)):
+        return [to_native(i) for i in o]
+        
+    # 5. Specialized types
+    if isinstance(o, datetime):
+        return o.isoformat()
+        
+    # 6. Fallback
+    return str(o)
+
 app = Flask(__name__)
 CORS(app)
 
+import traceback
+from flask import Response
+
+@app.errorhandler(Exception)
+def handle_exception(e):
+    """Log unhandled exceptions and return a JSON error response."""
+    err_msg = f"CRITICAL API ERROR: {e}\n{traceback.format_exc()}"
+    log.error(err_msg)
+    with open("critical_error.log", "a") as f:
+        f.write(f"\n{'='*40}\n{datetime.now()}\n{err_msg}\n")
+    try:
+        return Response(json.dumps({"error": str(e), "status": 500}), status=500, mimetype='application/json')
+    except:
+        return Response('{"error": "JSON Critical Failure"}', status=500, mimetype='application/json')
+
 @app.route("/api/status", methods=["GET"])
 def get_status():
-    total = current_stats["total_wins"] + current_stats["total_losses"]
-    wr = (current_stats["total_wins"] / total * 100) if total > 0 else 0
-
-    bet = config["bet_size_usd"]
-    entry = config["entry_cost"]
-    num_c = bet / entry
-    profit_per_win = num_c * 1.0 - bet
-    edge = (wr / 100 * profit_per_win) - ((100 - wr) / 100 * bet) if total > 0 else 0
-
-    return jsonify({
-        "bot_enabled": config["bot_enabled"],
-        "dry_run": config["dry_run"],
-        "bot_running": bot_running,
-        "last_signal": last_signal,
-        "last_market": last_market_info,
-        "stats": {
-            **current_stats,
-            "win_rate": round(wr, 1),
-            "total_trades": total,
-            "edge_per_trade": round(edge, 2),
-            "profit_per_win": round(profit_per_win, 2),
-            "loss_per_loss": round(bet, 2),
-        },
-    })
+    return jsonify({"status": "debug_ok"})
 
 
 @app.route("/api/config", methods=["GET"])
@@ -962,7 +989,7 @@ def get_config():
     if safe_config.get("poly_private_key"):
         pk = safe_config["poly_private_key"]
         safe_config["poly_private_key"] = pk[:6] + "..." + pk[-4:] if len(pk) > 10 else "***"
-    return jsonify(safe_config)
+    return jsonify(to_native(safe_config))
 
 
 @app.route("/api/config", methods=["POST"])
@@ -999,13 +1026,13 @@ def update_config():
         pk = safe_config["poly_private_key"]
         safe_config["poly_private_key"] = pk[:6] + "..." + pk[-4:] if len(pk) > 10 else "***"
         
-    return jsonify({"status": "ok", "config": safe_config})
+    return jsonify(to_native({"status": "ok", "config": safe_config}))
 
 
 @app.route("/api/trades", methods=["GET"])
 def get_trades():
     limit = flask_request.args.get("limit", 50, type=int)
-    return jsonify(trade_history[-limit:][::-1])
+    return jsonify(to_native(trade_history[-limit:][::-1]))
 
 
 @app.route("/api/bot/start", methods=["POST"])
@@ -1053,7 +1080,7 @@ def get_signal_now():
     if not candles:
         return jsonify({"error": "Could not fetch candle data"}), 500
     sig = compute_signal(candles, htf)
-    return jsonify(sig)
+    return jsonify(to_native(sig))
 
 
 @app.route("/api/market/current", methods=["GET"])
@@ -1061,7 +1088,7 @@ def get_current_market():
     """Fetch current BTC 5m market from Gamma API."""
     interval = config["market_interval"]
     market = get_current_btc_market(interval)
-    return jsonify(market or {"error": "No market found"})
+    return jsonify(to_native(market or {"error": "No market found"}))
 
 
 @app.route("/api/health", methods=["GET"])
